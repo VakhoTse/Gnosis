@@ -229,3 +229,5 @@ data/
 .ruff_cache/
 .mypy_cache/
 >>>>>>> Stashed changes
+
+graphify-out/
