@@ -10,7 +10,7 @@ Ollama has no authentication. The plan requires it to bind `127.0.0.1:11434` in 
 
 ## Decision
 
-Keep `0.0.0.0:11434` on the development machine, by explicit owner decision. Brain itself always calls Ollama at `127.0.0.1:11434`. The rule in the plan (Ollama bound to loopback) still applies to every packaged build and every other machine.
+Keep `0.0.0.0:11434` on the development machine, by explicit owner decision. Gnosis itself always calls Ollama at `127.0.0.1:11434`. The rule in the plan (Ollama bound to loopback) still applies to every packaged build and every other machine.
 
 ## Consequences
 

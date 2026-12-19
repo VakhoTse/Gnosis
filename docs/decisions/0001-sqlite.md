@@ -10,8 +10,8 @@ This is a single-user workspace on one computer. There is no database server to 
 
 ## Decision
 
-Use one SQLite file with the sqlite-vec extension. All SQL lives behind repositories in `server/brain/db/`, so the storage engine can be replaced without touching the engine or the API.
+Use one SQLite file with the sqlite-vec extension. All SQL lives behind repositories in `server/gnosis/db/`, so the storage engine can be replaced without touching the engine or the API.
 
 ## Consequences
 
-No server process and no credentials to manage; the whole brain is one file. Cost: writes are serialized, so long-running jobs must not hold transactions. If multi-user support is ever needed, the repository interface is the seam to replace.
+No server process and no credentials to manage; the whole gnosis is one file. Cost: writes are serialized, so long-running jobs must not hold transactions. If multi-user support is ever needed, the repository interface is the seam to replace.
