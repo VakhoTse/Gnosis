@@ -13,6 +13,7 @@ gets its record when it is answered.
 | [0004](0004-license.md) | GPL-3.0 | Accepted |
 | [0005](0005-fork-rule.md) | Contributions through GitHub forks and pull requests | Accepted |
 | [0006](0006-ollama-bind.md) | Ollama listens on all interfaces on the development machine | Accepted |
+| [0007](0007-embedding-download-copy.md) | Download prompt copy for the embedding helper | Accepted |
 
 Open, no record yet: cloud provider (Gemini or OpenRouter, needed before
 Day 10), final project name, 3D mesh source, code-signing certificates.

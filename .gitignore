@@ -187,8 +187,8 @@ dmypy.json
 cython_debug/
 
 # PyCharm
-#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#   JetGnosiss specific template is maintained in a separate JetGnosiss.gitignore that can
+#   be found at https://github.com/github/gitignore/blob/main/Global/JetGnosiss.gitignore
 #   and can be added to the global gitignore or merged into this file.  For a more nuclear
 #   option (not recommended) you can uncomment the following to ignore the entire idea folder.
 # .idea/
@@ -221,8 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+<<<<<<< Updated upstream
+=======
 
-# Brain runtime data
+# Gnosis runtime data
 data/
 .ruff_cache/
 .mypy_cache/
+>>>>>>> Stashed changes
+
+graphify-out/
