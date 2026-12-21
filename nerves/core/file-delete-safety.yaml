@@ -1,0 +1,16 @@
+slug: file-delete-safety
+title: Confirm before deleting files
+region: policies
+enforcement: enforced
+priority: 90
+scope: global
+status: active
+requires: none
+local_only: false
+trigger:
+  any:
+    - intent: file_operation
+    - keyword: delete|remove|rm -rf
+action: Before deleting any file, state exactly which files will be removed and ask for explicit confirmation.
+why: Deleted files cannot be recovered without a backup, and deletion mistakes are costly.
+how: List the exact paths. Wait for an explicit yes. Never widen the set of paths beyond what was asked.

@@ -38,9 +38,14 @@ def test_nested_conditions() -> None:
     assert not matches(trigger, "open the file")
 
 
+def test_intent_matches_only_supplied_labels() -> None:
+    assert matches({"intent": "design"}, "make a design", ["design"]) is True
+    assert matches({"intent": "design"}, "make a design") is False
+
+
 def test_unknown_trigger_type_is_rejected() -> None:
     with pytest.raises(ValueError, match="unsupported trigger type"):
-        matches({"intent": "design"}, "make a design")
+        matches({"bogus": "design"}, "make a design")
 
 
 def test_malformed_trigger_is_rejected() -> None:

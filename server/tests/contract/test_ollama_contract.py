@@ -69,7 +69,7 @@ def test_list_models_reports_digest_and_size() -> None:
 
 def test_capabilities_are_reported() -> None:
     caps = asyncio.run(make_adapter().get_capabilities(CHAT_MODEL))
-    assert {"tools", "vision", "completion"} <= caps
+    assert {"tool_calling", "vision", "completion"} <= caps
 
 
 def test_ollama_not_running_gives_clear_error() -> None:

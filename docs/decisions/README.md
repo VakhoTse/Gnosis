@@ -14,6 +14,8 @@ gets its record when it is answered.
 | [0005](0005-fork-rule.md) | Contributions through GitHub forks and pull requests | Accepted |
 | [0006](0006-ollama-bind.md) | Ollama listens on all interfaces on the development machine | Accepted |
 | [0007](0007-embedding-download-copy.md) | Download prompt copy for the embedding helper | Accepted |
+| [0008](0008-gemini-provider.md) | Cloud provider is Gemini | Accepted |
+| [0009](0009-encrypted-key-file.md) | Provider keys in an encrypted key file | Accepted |
 
-Open, no record yet: cloud provider (Gemini or OpenRouter, needed before
-Day 10), final project name, 3D mesh source, code-signing certificates.
+Open, no record yet: final project name, 3D mesh source, code-signing
+certificates.

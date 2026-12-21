@@ -1,5 +1,5 @@
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 
 import httpx
 
@@ -9,8 +9,11 @@ from gnosis.providers.base import (
     OutOfMemory,
     ProviderError,
     ProviderNotRunning,
+    ProviderRateLimited,
     ProviderTimeout,
     StreamChunk,
+    ToolCall,
+    ToolSpec,
     Usage,
 )
 
@@ -18,6 +21,8 @@ _NS_PER_MS = 1_000_000
 
 
 class OllamaAdapter:
+    provider = "ollama"
+
     def __init__(
         self,
         base_url: str = "http://127.0.0.1:11434",
@@ -62,26 +67,66 @@ class OllamaAdapter:
     async def get_capabilities(self, model: str) -> frozenset[str]:
         body = await self._post_json("/api/show", {"model": model})
         assert isinstance(body, dict)
-        return frozenset(body.get("capabilities", []))
+        raw = body.get("capabilities", [])
+        return frozenset("tool_calling" if name == "tools" else name for name in raw)
 
     async def embed(self, model: str, inputs: list[str]) -> list[list[float]]:
         body = await self._post_json("/api/embed", {"model": model, "input": inputs})
         assert isinstance(body, dict)
         return [[float(x) for x in row] for row in body.get("embeddings", [])]
 
+    def _map_messages(self, messages: list[dict[str, object]]) -> list[dict[str, object]]:
+        mapped: list[dict[str, object]] = []
+        for message in messages:
+            role = message.get("role")
+            entry: dict[str, object] = {
+                "role": role,
+                "content": message.get("content", ""),
+            }
+            if role == "assistant" and message.get("tool_calls"):
+                entry["tool_calls"] = [
+                    {
+                        "function": {
+                            "name": call["name"],
+                            "arguments": call.get("arguments", {}),
+                        }
+                    }
+                    for call in message["tool_calls"]
+                ]
+            if role == "tool" and message.get("name"):
+                entry["tool_name"] = message["name"]
+            mapped.append(entry)
+        return mapped
+
+    def _tool_specs(self, tools: Sequence[ToolSpec]) -> list[dict[str, object]]:
+        return [
+            {
+                "type": "function",
+                "function": {
+                    "name": tool.name,
+                    "description": tool.description,
+                    "parameters": tool.parameters,
+                },
+            }
+            for tool in tools
+        ]
+
     async def chat_stream(
         self,
         model: str,
-        messages: list[dict[str, str]],
+        messages: list[dict[str, object]],
         options: dict[str, object] | None = None,
+        tools: Sequence[ToolSpec] | None = None,
     ) -> AsyncIterator[StreamChunk]:
         payload: dict[str, object] = {
             "model": model,
-            "messages": messages,
+            "messages": self._map_messages(messages),
             "stream": True,
         }
         if options:
             payload["options"] = options
+        if tools:
+            payload["tools"] = self._tool_specs(tools)
         try:
             async with self._client.stream(
                 "POST", self._url("/api/chat"), json=payload
@@ -95,6 +140,30 @@ class OllamaAdapter:
                     data = json.loads(line)
                     if "error" in data:
                         raise self.map_errors(500, str(data["error"]))
+                    message = data.get("message") or {}
+                    text = message.get("content", "")
+                    if text:
+                        yield StreamChunk(text=text)
+                    for call in message.get("tool_calls") or []:
+                        function = call.get("function") or {}
+                        name = function.get("name")
+                        if not name:
+                            continue
+                        arguments = function.get("arguments") or {}
+                        if isinstance(arguments, str):
+                            try:
+                                arguments = json.loads(arguments)
+                            except json.JSONDecodeError:
+                                arguments = {}
+                        if not isinstance(arguments, dict):
+                            arguments = {}
+                        yield StreamChunk(
+                            tool_call=ToolCall(
+                                name=str(name),
+                                arguments=arguments,
+                                id=call.get("id"),
+                            )
+                        )
                     if data.get("done"):
                         usage = Usage(
                             prompt_tokens=int(data.get("prompt_eval_count", 0)),
@@ -104,10 +173,6 @@ class OllamaAdapter:
                             eval_duration_ms=int(data.get("eval_duration", 0)) // _NS_PER_MS,
                         )
                         yield StreamChunk(done=True, usage=usage)
-                    else:
-                        text = data.get("message", {}).get("content", "")
-                        if text:
-                            yield StreamChunk(text=text)
         except httpx.HTTPError as exc:
             raise self._transport_error(exc) from exc
 
@@ -117,6 +182,8 @@ class OllamaAdapter:
             return OutOfMemory(body)
         if "timed out" in text or "timeout" in text:
             return ProviderTimeout(body)
+        if status_code == 429 or "rate limit" in text:
+            return ProviderRateLimited(body)
         if status_code == 404 or ("model" in text and "not found" in text):
             return ModelNotInstalled(body)
         return ProviderError(body)

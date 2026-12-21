@@ -1,0 +1,14 @@
+slug: project-conventions
+title: Follow the project conventions
+region: skills_tools
+enforcement: advisory
+priority: 60
+scope: project
+status: active
+requires: none
+local_only: false
+trigger:
+  keyword: \b(code|function|class|method|test|commit|file|project)\b
+action: Follow the conventions already in the repository, keep the change small, and run the tests for the part you changed.
+why: Matching the surrounding code keeps review fast and prevents style drift.
+how: Read nearby files before writing. Reuse existing helpers instead of adding new ones. Report which tests you ran.
