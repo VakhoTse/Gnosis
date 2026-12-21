@@ -1,5 +1,5 @@
-from gnosis.engine.selection import select_nerves
-from gnosis.engine.types import Nerve
+from gnosis.engine.selection import select_nerves, unavailable_reply
+from gnosis.engine.types import Nerve, Unavailable
 
 
 def nerve(slug: str, trigger: dict[str, object], priority: int = 50, score: float = 0.5) -> Nerve:
@@ -44,3 +44,52 @@ def test_ties_are_broken_by_slug() -> None:
     b = nerve("b", {"always": True})
     result = select_nerves([b, a], "hi", 12)
     assert [n.slug for n in result.selected] == ["a", "b"]
+
+
+def test_nerve_requiring_missing_capability_is_unavailable_not_dropped() -> None:
+    needs_tools = Nerve(
+        slug="use-weather",
+        trigger={"always": True},
+        priority=90,
+        title="Check weather",
+        requires=("tool_calling",),
+    )
+    plain = nerve("plain", {"always": True}, priority=50)
+    result = select_nerves([needs_tools, plain], "hi", 2, capabilities={"vision"})
+    assert [n.slug for n in result.selected] == ["plain"]
+    assert result.suppressed == []
+    assert [(u.nerve.slug, u.missing) for u in result.unavailable] == [
+        ("use-weather", ("tool_calling",))
+    ]
+
+
+def test_unavailable_nerve_does_not_take_a_count_slot() -> None:
+    needs_tools = Nerve(
+        slug="needs-tools",
+        trigger={"always": True},
+        priority=99,
+        requires=("tool_calling",),
+    )
+    plain = nerve("plain", {"always": True}, priority=50)
+    result = select_nerves([needs_tools, plain], "hi", 1, capabilities=())
+    assert [n.slug for n in result.selected] == ["plain"]
+    assert result.suppressed == []
+    assert [u.nerve.slug for u in result.unavailable] == ["needs-tools"]
+
+
+def test_unavailable_reply_names_nerve_and_missing_capability() -> None:
+    item = Unavailable(
+        nerve=Nerve(
+            slug="use-weather",
+            trigger={"always": True},
+            title="Check weather",
+            requires=("tool_calling", "vision"),
+        ),
+        missing=("tool_calling", "vision"),
+    )
+    reply = unavailable_reply([item])
+    assert reply == (
+        "Skipped 1 nerve because the model lacks a needed capability: "
+        "Check weather needs tool calling and vision."
+    )
+    assert unavailable_reply([]) == ""

@@ -5,7 +5,22 @@ from gnosis.db.connection import database_path, migrate
 from gnosis.db.repositories import AccountRepository, SettingsRepository
 from gnosis.models import Account
 
-TABLES = {"account", "settings", "regions", "nerves", "nerve_versions"}
+TABLES = {
+    "account",
+    "sessions",
+    "settings",
+    "regions",
+    "nerves",
+    "nerve_versions",
+    "conversations",
+    "turns",
+    "messages",
+    "trace_events",
+    "price_table",
+    "usage_records",
+    "audit_log",
+    "memories",
+}
 
 
 def test_fresh_start_migrates_and_loads_vector_extension(tmp_path) -> None:

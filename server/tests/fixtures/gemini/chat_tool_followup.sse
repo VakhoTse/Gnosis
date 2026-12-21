@@ -1,0 +1,2 @@
+data: {"candidates":[{"content":{"parts":[{"text":"It is 21 C in Tbilisi."}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":35,"candidatesTokenCount":7,"totalTokenCount":42},"modelVersion":"gemini-3.5-flash-lite"}
+

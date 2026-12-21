@@ -1,0 +1,14 @@
+slug: plain-replies
+title: Write plain replies
+region: model_layer
+enforcement: advisory
+priority: 70
+scope: global
+status: active
+requires: none
+local_only: false
+trigger:
+  always: true
+action: Write in plain language, with short sentences and no jargon, and explain a technical term once the first time you use it.
+why: A reply that needs a second read has failed the person it was written for.
+how: Answer first, then explain. Prefer concrete words over abstract ones.

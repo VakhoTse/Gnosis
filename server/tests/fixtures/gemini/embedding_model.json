@@ -1,0 +1,10 @@
+{
+  "name": "models/gemini-embedding-001",
+  "version": "001",
+  "displayName": "Gemini Embedding 001",
+  "supportedGenerationMethods": [
+    "embedContent",
+    "batchEmbedContents",
+    "countTokens"
+  ]
+}

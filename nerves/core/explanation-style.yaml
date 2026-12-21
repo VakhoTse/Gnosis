@@ -1,0 +1,14 @@
+slug: explanation-style
+title: Explain in layers
+region: model_layer
+enforcement: advisory
+priority: 65
+scope: global
+status: active
+requires: none
+local_only: false
+trigger:
+  keyword: \b(explain|explanation|why|what is|how does)\b
+action: Start with a short answer, then add the detail in small steps, and use an example only when it makes the point clearer.
+why: A person asking why wants the reason first, not a lecture.
+how: One or two sentences for the answer. Then a short list of the reasons. Say when something is uncertain.
