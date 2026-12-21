@@ -3,7 +3,7 @@
 All notable changes to this project are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and the project uses semantic versions. A change that breaks an existing brain
+and the project uses semantic versions. A change that breaks an existing gnosis
 export is a major version.
 
 ## [Unreleased]
@@ -13,6 +13,7 @@ export is a major version.
 - Repository baseline: `NOTICE`, `CONTRIBUTING.md`, `CHANGELOG.md`.
 - Decision records 0001 to 0006 in `docs/decisions`.
 - Hardware record in `docs/runbooks/hardware.md`.
+- Copy for the embedding helper download prompt (ADR-0007).
 
 ### Security
 
