@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--color-bg);
+}
