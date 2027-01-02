@@ -1,0 +1,25 @@
+<aside>
+  <header>
+    <img src="/Gnosis_Logo.png" alt="Gnosis" />
+    <h1>Gnosis</h1>
+  </header>
+  <nav aria-label="Main">
+    <ul>
+      @for (item of items; track item.route) {
+        <li>
+          <a [routerLink]="item.route" routerLinkActive="active">
+            <span class="icon" [class]="'icon icon-' + item.id" aria-hidden="true"></span>
+            <span>{{ item.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <footer>
+    <div>
+      <p>v1.0.0</p>
+      <p>127.0.0.1:4322</p>
+    </div>
+    <img src="/Profile.jpg" alt="User profile" />
+  </footer>
+</aside>

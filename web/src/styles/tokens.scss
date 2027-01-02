@@ -1,0 +1,216 @@
+@use 'sass:map';
+
+$themes: (
+  dark: (
+    scheme: dark,
+    bg: #0f1115,
+    surface: #171a21,
+    surface-raised: #1f2430,
+    border: #2a3040,
+    text: #e6e9ef,
+    text-muted: #8b93a7,
+    accent: #7c9cff,
+    accent-hover: #94afff,
+    accent-contrast: #0b0e14,
+    danger: #ff6b6b,
+    success: #4fd18b,
+    warning: #f2c14e,
+    focus: #a8bdff,
+  ),
+  light: (
+    scheme: light,
+    bg: #f6f7f9,
+    surface: #ffffff,
+    surface-raised: #eef0f4,
+    border: #d5d9e2,
+    text: #141821,
+    text-muted: #5c6475,
+    accent: #3b5bdb,
+    accent-hover: #2f4bc4,
+    accent-contrast: #ffffff,
+    danger: #c92a2a,
+    success: #1b7f4c,
+    warning: #a16207,
+    focus: #3b5bdb,
+  ),
+  midnight: (
+    scheme: dark,
+    bg: #070b1a,
+    surface: #0d1328,
+    surface-raised: #131b36,
+    border: #222c4d,
+    text: #e4e9ff,
+    text-muted: #8e97c4,
+    accent: #6ea8ff,
+    accent-hover: #8bbaff,
+    accent-contrast: #05101f,
+    danger: #ff6b8a,
+    success: #4ee0a8,
+    warning: #ffc857,
+    focus: #9fc2ff,
+  ),
+  nord: (
+    scheme: dark,
+    bg: #2e3440,
+    surface: #3b4252,
+    surface-raised: #434c5e,
+    border: #4c566a,
+    text: #eceff4,
+    text-muted: #a3adbf,
+    accent: #88c0d0,
+    accent-hover: #8fbcbb,
+    accent-contrast: #2e3440,
+    danger: #bf616a,
+    success: #a3be8c,
+    warning: #ebcb8b,
+    focus: #88c0d0,
+  ),
+  forest: (
+    scheme: dark,
+    bg: #0f1a14,
+    surface: #16261d,
+    surface-raised: #1e3327,
+    border: #2c4635,
+    text: #e4f0e8,
+    text-muted: #90a89a,
+    accent: #6fcf97,
+    accent-hover: #8bddad,
+    accent-contrast: #08120c,
+    danger: #ef6f6f,
+    success: #52c41a,
+    warning: #e6b450,
+    focus: #8bddad,
+  ),
+  sunset: (
+    scheme: dark,
+    bg: #1c1110,
+    surface: #2a1916,
+    surface-raised: #38221d,
+    border: #4a2e27,
+    text: #f7ebe5,
+    text-muted: #b39488,
+    accent: #ff8a5b,
+    accent-hover: #ffa37d,
+    accent-contrast: #1c1110,
+    danger: #ff5c5c,
+    success: #7cd992,
+    warning: #ffd166,
+    focus: #ffb38a,
+  ),
+  rose: (
+    scheme: dark,
+    bg: #1a1015,
+    surface: #261720,
+    surface-raised: #33202b,
+    border: #472c3b,
+    text: #f8e9f0,
+    text-muted: #b492a5,
+    accent: #f472b6,
+    accent-hover: #f890c8,
+    accent-contrast: #1a1015,
+    danger: #ff5d7a,
+    success: #6ee7b7,
+    warning: #fbbf24,
+    focus: #f9a8d4,
+  ),
+  violet: (
+    scheme: dark,
+    bg: #130f20,
+    surface: #1c1630,
+    surface-raised: #261e42,
+    border: #372c5c,
+    text: #ece8fb,
+    text-muted: #a193c4,
+    accent: #a78bfa,
+    accent-hover: #bba5ff,
+    accent-contrast: #120c22,
+    danger: #ff6b8a,
+    success: #5eead4,
+    warning: #fde047,
+    focus: #c4b5fd,
+  ),
+  ocean: (
+    scheme: dark,
+    bg: #071820,
+    surface: #0c232e,
+    surface-raised: #12303e,
+    border: #1d4254,
+    text: #e2f3fa,
+    text-muted: #86a8b8,
+    accent: #38bdf8,
+    accent-hover: #5ccbfb,
+    accent-contrast: #05141b,
+    danger: #fb7185,
+    success: #34d399,
+    warning: #fbbf24,
+    focus: #7dd3fc,
+  ),
+  mono: (
+    scheme: dark,
+    bg: #000000,
+    surface: #0a0a0a,
+    surface-raised: #141414,
+    border: #3a3a3a,
+    text: #ffffff,
+    text-muted: #b0b0b0,
+    accent: #ffffff,
+    accent-hover: #e0e0e0,
+    accent-contrast: #000000,
+    danger: #ff5555,
+    success: #55ff88,
+    warning: #ffd54f,
+    focus: #ffffff,
+  ),
+);
+
+:root {
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.35);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+}
+
+@each $name, $palette in $themes {
+  $selector: if(sass($name == dark): ':root, [data-theme="dark"]'; else: '[data-theme="#{$name}"]');
+
+  #{$selector} {
+    @if map.get($palette, scheme) == light {
+      color-scheme: light;
+    } @else {
+      color-scheme: dark;
+    }
+
+    @each $key, $value in $palette {
+      @if $key != scheme {
+        --color-#{$key}: #{$value};
+      }
+    }
+  }
+}
